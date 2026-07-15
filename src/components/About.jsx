@@ -12,7 +12,7 @@ export default function About() {
 
         <div className="about-resume">
           <h3>Resume  </h3>
-          <a href="../../Professional-Resume.pdf" download>Descargar</a>
+          <a href="../../Professional-Resume.pdf" download="Professional-Resume.pdf">Descargar</a>
         </div>
 
       </div>
