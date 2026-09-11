@@ -1,23 +1,34 @@
-import { useState } from 'react'
-import { perfil } from '../data.js'
+import { useState } from "react";
+import { perfil } from "../data.js";
 
 export default function Contact() {
-  const [form, setForm] = useState({ nombre: '', email: '', mensaje: '' })
+  const [form, setForm] = useState({ nombre: "", email: "", mensaje: "" });
 
   function actualizar(campo) {
-    return (evento) => setForm((prev) => ({ ...prev, [campo]: evento.target.value }))
+    return (evento) =>
+      setForm((prev) => ({ ...prev, [campo]: evento.target.value }));
   }
 
   function enviar(evento) {
-    evento.preventDefault()
-    const asunto = encodeURIComponent(`Contacto desde el portafolio — ${form.nombre}`)
-    const cuerpo = encodeURIComponent(`${form.mensaje}\n\n— ${form.nombre} (${form.email})`)
-    window.location.href = `mailto:${perfil.email}?subject=${asunto}&body=${cuerpo}`
+    evento.preventDefault();
+    const asunto = encodeURIComponent(
+      `Contacto desde el portafolio — ${form.nombre}`,
+    );
+    const cuerpo = encodeURIComponent(
+      `${form.mensaje}\n\n— ${form.nombre} (${form.email})`,
+    );
+    window.location.href = `mailto:${perfil.email}?subject=${asunto}&body=${cuerpo}`;
   }
 
   return (
-    <section className="contacto" id="contacto" aria-labelledby="contacto-titulo">
-      <h2 className="seccion-titulo" id="contacto-titulo">Hablemos</h2>
+    <section
+      className="contacto"
+      id="contacto"
+      aria-labelledby="contacto-titulo"
+    >
+      <h2 className="seccion-titulo" id="contacto-titulo">
+        Hablemos
+      </h2>
       <p className="contacto-intro">
         ¿Tienes un proyecto en mente? Escríbeme y te respondo lo antes posible.
       </p>
@@ -30,7 +41,7 @@ export default function Contact() {
             type="text"
             required
             value={form.nombre}
-            onChange={actualizar('nombre')}
+            onChange={actualizar("nombre")}
           />
         </div>
         <div className="contacto-campo">
@@ -40,7 +51,7 @@ export default function Contact() {
             type="email"
             required
             value={form.email}
-            onChange={actualizar('email')}
+            onChange={actualizar("email")}
           />
         </div>
         <div className="contacto-campo">
@@ -50,21 +61,31 @@ export default function Contact() {
             rows="4"
             required
             value={form.mensaje}
-            onChange={actualizar('mensaje')}
+            onChange={actualizar("mensaje")}
           />
         </div>
-        <button type="submit" className="contacto-boton">Enviar mensaje</button>
+        <button type="submit" className="contacto-boton">
+          Enviar mensaje
+        </button>
       </form>
 
       <div className="contacto-links">
-        <a href={`mailto:${perfil.email}`}>{perfil.email}</a>
-        <a href={`https://github.com/${perfil.usuarioGithub}`} target="_blank" rel="noopener noreferrer">
+        <a href={`mailto:${perfil.email}`}>Email</a>
+        <a
+          href={`https://github.com/${perfil.usuarioGithub}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           GitHub
         </a>
-        <a href={`https://${perfil.linkedin}`} target="_blank" rel="noopener noreferrer">
+        <a
+          href={`https://${perfil.linkedin}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           LinkedIn
         </a>
       </div>
     </section>
-  )
+  );
 }
