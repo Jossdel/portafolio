@@ -60,7 +60,7 @@ export const proyectos = [
         nota: "Alertas de bajo stock",
       },
     ],
-    github: "https://github.com/tu-usuario/stockflux",
+    github: "https://github.com/Jossdel/StockFlux-Backend",
     demo: "#",
     tamano: "grande",
   },
