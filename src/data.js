@@ -12,14 +12,16 @@ export const perfil = {
 export const experiencia = [
   {
     id: "e1",
-    puesto: "Desarrollador Full Stack",
+    puesto: "Desarrollador Backend",
     empresa: "Freelance",
     periodo: "2025 — Presente",
     logros: [
-      "Desarrollé aplicaciones web utilizando React, ASP.NET Core y C#.",
-      "Diseñé e implementé APIs REST e integré bases de datos SQL y NoSQL.",
-      "Construí interfaces responsivas, reutilizables y optimizadas para una mejor experiencia de usuario.",
-      "Implementé autenticación, autorización y operaciones CRUD siguiendo buenas prácticas de desarrollo.",
+      "Desarrollé APIs REST utilizando C#, ASP.NET Core, Node.js y Express.js.",
+      "Diseñé e implementé servicios backend, lógica de negocio y operaciones CRUD.",
+      "Integré y gestioné bases de datos SQL y NoSQL utilizando Entity Framework Core y Prisma.",
+      "Implementé autenticación, autorización y validación siguiendo buenas prácticas de desarrollo.",
+      "Integré y consumí APIs de inteligencia artificial para incorporar funcionalidades basadas en IA.",
+      "Utilicé Docker para la configuración y ejecución de entornos de desarrollo y servicios backend.",
     ],
   },
 ];
