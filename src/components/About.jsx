@@ -18,7 +18,7 @@ export default function About() {
         <div className="about-resume">
           <h3>Resume </h3>
           <a
-            href="../../Resume-josue.pdf"
+            href="../../josuedelgadillozorrilla.pdf"
             download="JosueDelgadilloZorrilla.pdf"
           >
             Descargar
