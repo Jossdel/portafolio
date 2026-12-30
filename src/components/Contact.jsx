@@ -10,17 +10,24 @@ import {
   IconMail,
 } from "./Icons.jsx";
 
+// El correo se arma solo al hacer clic: no aparece en la página ni en el HTML.
+const armarCorreo = () => `${perfil.correo.usuario}@${perfil.correo.dominio}`;
+
 // Sin formulario: no hay integración de envío funcional (el sitio es estático).
 export default function Contact() {
   const [copiado, setCopiado] = useState(false);
 
+  function escribir() {
+    window.location.href = `mailto:${armarCorreo()}`;
+  }
+
   async function copiar() {
     try {
-      await navigator.clipboard.writeText(perfil.email);
+      await navigator.clipboard.writeText(armarCorreo());
       setCopiado(true);
       setTimeout(() => setCopiado(false), 2000);
     } catch {
-      window.location.href = `mailto:${perfil.email}`;
+      escribir();
     }
   }
 
@@ -41,10 +48,14 @@ export default function Contact() {
           </p>
 
           <div className="contacto-email">
-            <a href={`mailto:${perfil.email}`} className="contacto-email-enlace">
+            <button
+              type="button"
+              className="boton boton--primario contacto-escribir"
+              onClick={escribir}
+            >
               <IconMail />
-              {perfil.email}
-            </a>
+              Escribir por correo
+            </button>
             <button
               type="button"
               className={`boton boton--fantasma contacto-copiar ${copiado ? "is-copiado" : ""}`}

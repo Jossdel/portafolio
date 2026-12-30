@@ -21,8 +21,10 @@ export const perfil = {
   textoNoDisponible: "Sin disponibilidad por ahora",
 
   usuarioGithub: "Jossdel",
+  // Correo en dos partes: no se muestra en la página ni queda escrito entero
+  // en el código (protege contra bots de spam). Se arma solo al hacer clic.
   // ⚠ Revisa este correo: "@email.com" parece un dominio de ejemplo.
-  email: "josuedelgadil01@email.com",
+  correo: { usuario: "josuedelgadil01", dominio: "email.com" },
   linkedin: "https://www.linkedin.com/in/josuedelgadillozorrilla/",
   cv: asset("/resume/josuedelgadillozorrilla.pdf"),
 };
