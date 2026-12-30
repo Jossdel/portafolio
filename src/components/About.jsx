@@ -1,28 +1,45 @@
-import { perfil } from "../data.js";
+import { sobreMi, tecnologias } from "../data.js";
+import SectionHeader from "./SectionHeader.jsx";
+import Technologies from "./Technologies.jsx";
 
 export default function About() {
   return (
-    <section className="about" id="sobre-mi" aria-labelledby="about-titulo">
-      <h2 className="seccion-titulo" id="about-titulo">
-        Sobre mí
-      </h2>
-      <div className="about-grid">
-        <p className="about-texto">
-          Soy {perfil.rol.toLowerCase()} con interés en el desarrollo de
-          aplicaciones web de principio a fin. Me especializo en React para el
-          frontend y ASP.NET Core para el backend, priorizando el rendimiento,
-          la escalabilidad y las buenas prácticas de desarrollo para construir
-          soluciones eficientes y mantenibles.
-        </p>
+    <section className="seccion" id="sobre-mi" aria-labelledby="sobre-mi-titulo">
+      <SectionHeader
+        numero="01"
+        etiqueta="Sobre mí"
+        titulo="Perfil"
+        id="sobre-mi-titulo"
+      />
 
-        <div className="about-resume">
-          <h3>Resume </h3>
-          <a
-            href="/public/resume/JosueDelgadilloZorrilla.pdf"
-            download="JosueDelgadilloZorrilla.pdf"
-          >
-            Descargar
-          </a>
+      <div className="about">
+        <div className="about-editorial" data-reveal>
+          <p className="about-titular">{sobreMi.titular}</p>
+          <div className="about-parrafos">
+            {sobreMi.parrafos.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        </div>
+
+        <div className="card about-areas" data-reveal data-reveal-delay="1">
+          <p className="card-etiqueta">Áreas de trabajo</p>
+          <ol>
+            {sobreMi.areas.map((a, i) => (
+              <li key={a}>
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                {a}
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="card about-stack" data-reveal data-reveal-delay="2">
+          <div className="card-cabecera">
+            <p className="card-etiqueta">Stack técnico</p>
+            <span className="card-etiqueta">{tecnologias.length} herramientas</span>
+          </div>
+          <Technologies />
         </div>
       </div>
     </section>

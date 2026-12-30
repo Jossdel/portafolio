@@ -1,18 +1,123 @@
+// =========================================================
+// CONTENIDO DEL PORTAFOLIO — edita aquí, el sitio se actualiza solo.
+// Regla: lo que aún no tengas, déjalo en null. Se mostrará como "Pendiente".
+// =========================================================
+
+// Rutas de archivos en /public compatibles con GitHub Pages (subdirectorio).
+const asset = (ruta) => `${import.meta.env.BASE_URL}${ruta.replace(/^\//, "")}`;
+
 export const perfil = {
-  nombre: "Josue Delgadillo Zorrilla",
-  rol: "Desarrollador Full-Stack",
+  nombre: "Josue Delgadillo",
+  nombreCompleto: "Josue Delgadillo Zorrilla",
+  rol: "Full Stack Developer",
   ubicacion: "Santo Domingo, RD",
+  zonaHoraria: "America/Santo_Domingo",
+  descripcion:
+    "Desarrollador enfocado en crear aplicaciones web, sistemas empresariales, APIs y soluciones tecnológicas. Me interesa construir productos funcionales, escalables y con excelentes experiencias de usuario.",
+
+  // Indicador de disponibilidad (configurable)
   disponible: true,
-  bio: "Desarrollador Full Stack apasionado por crear aplicaciones web modernas con React, ASP.NET Core, C# y bases de datos SQL y NoSQL. Me enfoco en desarrollar soluciones escalables, escribir código limpio y ofrecer experiencias de usuario intuitivas.",
+  textoDisponible: "Disponible para nuevos proyectos",
+  textoNoDisponible: "Sin disponibilidad por ahora",
+
   usuarioGithub: "Jossdel",
+  // ⚠ Revisa este correo: "@email.com" parece un dominio de ejemplo.
   email: "josuedelgadil01@email.com",
-  linkedin: "linkedin.com/in/josuedelgadillozorrilla/",
+  linkedin: "https://www.linkedin.com/in/josuedelgadillozorrilla/",
+  cv: asset("/resume/josuedelgadillozorrilla.pdf"),
 };
+
+// Sección "Sobre mí"
+export const sobreMi = {
+  titular:
+    "Construyo software que resuelve problemas reales: del modelo de datos a la interfaz.",
+  parrafos: [
+    "Trabajo en todo el ciclo de una aplicación web: diseño de APIs, lógica de negocio, bases de datos e interfaces de usuario.",
+    "Me especializo en C# y ASP.NET Core, también trabajo con Node.js y Express, y uso React para el frontend. Priorizo el código limpio, la escalabilidad y las buenas prácticas.",
+  ],
+  areas: [
+    "Desarrollo Full Stack",
+    "Creación de APIs REST",
+    "Sistemas empresariales",
+    "Bases de datos SQL y NoSQL",
+    "Integración de inteligencia artificial",
+    "Resolución de problemas",
+  ],
+};
+
+// Proyectos — campos en null = pendiente (se indica en la web).
+// imagenes: [{ imagen: asset("/proyectos/..."), nota: "..." }]
+// tamano: "grande" (bloque destacado) | "normal" | "ancho"
+export const proyectos = [
+  {
+    id: "stockflux",
+    nombre: "StockFlux",
+    subtitulo: "Inventory Management System",
+    anio: "2026",
+    rol: "Full Stack Developer",
+    descripcion:
+      "Sistema de gestión de inventario para pequeños negocios, con control de productos, entradas, salidas, ventas, ganancias, alertas de bajo stock y análisis mediante IA.",
+    tecnologias: [
+      "ASP.NET Core",
+      "C#",
+      "Entity Framework Core",
+      "SQLite",
+      "Gemini AI",
+    ],
+    imagenes: [
+      { imagen: asset("/proyectos/StockFlux/image.png"), nota: "Vista general del dashboard" },
+      { imagen: asset("/proyectos/StockFlux/image2.png"), nota: "Control de inventario" },
+      { imagen: asset("/proyectos/StockFlux/image3.png"), nota: "Alertas de bajo stock" },
+    ],
+    repositorio: "https://github.com/Jossdel/StockFlux-Backend",
+    demo: null,
+    tamano: "grande",
+  },
+  {
+    id: "facturd",
+    nombre: "FactuRD",
+    subtitulo: null,
+    anio: null,
+    rol: null,
+    descripcion: null,
+    tecnologias: [],
+    imagenes: [],
+    repositorio: null,
+    demo: null,
+    tamano: "normal",
+  },
+  {
+    id: "appsi",
+    nombre: "Appsi",
+    subtitulo: null,
+    anio: null,
+    rol: null,
+    descripcion: null,
+    tecnologias: [],
+    imagenes: [],
+    repositorio: null,
+    demo: null,
+    tamano: "normal",
+  },
+  {
+    id: "altara-bank",
+    nombre: "Altara Bank",
+    subtitulo: null,
+    anio: null,
+    rol: null,
+    descripcion: null,
+    tecnologias: [],
+    imagenes: [],
+    repositorio: null,
+    demo: null,
+    tamano: "ancho",
+  },
+];
 
 export const experiencia = [
   {
     id: "e1",
-    puesto: "Desarrollador Backend",
+    puesto: "Desarrollador Full Stack",
     empresa: "Freelance",
     periodo: "2025 — Presente",
     logros: [
@@ -26,183 +131,119 @@ export const experiencia = [
   },
 ];
 
-// imagenes: array de "fotos" por proyecto.
-// imagen: import real de la foto (ver imports arriba). Si el proyecto todavía no tiene fotos, se omite este campo.
-// tono: se usa SOLO como respaldo mientras no exista la imagen real.
-// nota: texto opcional que aparece sobre la foto.
-export const proyectos = [
-  {
-    id: "p1",
-    numero: "01",
-    titulo: "StockFlux — Inventory Management System",
-    anio: "2026",
-    rol: "Backend Developer",
-    descripcion:
-      "Sistema de gestión de inventario para pequeños negocios, con control de productos, entradas, salidas, ventas, ganancias, alertas de bajo stock y análisis mediante IA.",
-    tags: [
-      "ASP.NET Core",
-      "C#",
-      "Entity Framework Core",
-      "SQLite",
-      "Gemini AI",
-    ],
-    imagenes: [
-      {
-        imagen: "/proyectos/StockFlux/image.png",
-        nota: "Vista general del dashboard",
-      },
-      {
-        imagen: "/proyectos/StockFlux/image2.png",
-        nota: "Control de inventario",
-      },
-      {
-        imagen: "/proyectos/StockFlux/image3.png",
-        nota: "Alertas de bajo stock",
-      },
-    ],
-    github: "https://github.com/Jossdel/StockFlux-Backend",
-    demo: "#",
-    tamano: "grande",
-  },
-
-  {
-    id: "p2",
-    numero: "02",
-    titulo: "Nombre del proyecto dos",
-    anio: "2024",
-    rol: "Frontend",
-    descripcion:
-      "Dashboard interno con datos en tiempo real para un equipo de operaciones.",
-    tags: ["React", "WebSocket"],
-    imagenes: [
-      {
-        tono: "linear-gradient(135deg, #8c5a2d, #d69a5b)",
-        nota: "Vista general",
-      },
-      {
-        tono: "linear-gradient(135deg, #6b4320, #b57a3d)",
-        nota: "Datos en tiempo real",
-      },
-    ],
-    github: "https://github.com/tu-usuario/proyecto-dos",
-    demo: "#",
-    tamano: "pequeno",
-  },
-  {
-    id: "p3",
-    numero: "03",
-    titulo: "Nombre del proyecto tres",
-    anio: "2024",
-    rol: "Full-Stack",
-    descripcion:
-      "API pública con autenticación, límites de uso y documentación abierta para desarrolladores externos.",
-    tags: ["Express", "Redis", "Docker"],
-    imagenes: [
-      {
-        tono: "linear-gradient(135deg, #2d6b4f, #63b58c)",
-        nota: "Documentación de la API",
-      },
-      {
-        tono: "linear-gradient(135deg, #1e4d38, #4d9370)",
-        nota: "Panel de autenticación",
-      },
-    ],
-    github: "https://github.com/tu-usuario/proyecto-tres",
-    demo: "#",
-    tamano: "pequeno",
-  },
-  {
-    id: "p4",
-    numero: "04",
-    titulo: "Nombre del proyecto cuatro",
-    anio: "2023",
-    rol: "Frontend",
-    descripcion:
-      "Sitio de marketing con animaciones cuidadas y tiempos de carga muy bajos.",
-    tags: ["Vite", "GSAP"],
-    imagenes: [
-      {
-        tono: "linear-gradient(135deg, #7a2d8c, #b563d6)",
-        nota: "Página de inicio",
-      },
-      {
-        tono: "linear-gradient(135deg, #5c1f6b, #9a4db5)",
-        nota: "Animaciones GSAP",
-      },
-      {
-        tono: "linear-gradient(135deg, #9a4db5, #c98ee0)",
-        nota: "Sección de contacto",
-      },
-    ],
-    github: "https://github.com/tu-usuario/proyecto-cuatro",
-    demo: "#",
-    tamano: "grande",
-  },
-];
-
-export const habilidades = [
-  "C#",
-  "ASP.NET Core",
-  "React",
-  "JavaScript / TypeScript",
-  "Entity Framework Core",
-  "SQL Server",
-  "PostgreSQL",
-  "MongoDB",
-  "REST APIs",
-  "Git & GitHub",
-];
+// Formación — vacío = se muestra como pendiente.
+// Ejemplo: { id: "f1", titulo: "...", institucion: "...", periodo: "..." }
+export const formacion = [];
 
 // devicon: https://devicon.dev — cambia o agrega según tu stack real
+// categoria: agrupa los íconos en la sección Tecnologías.
 export const tecnologias = [
   {
-    nombre: "HTML5",
-    icono:
-      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg",
-  },
-  {
-    nombre: "CSS3",
-    icono:
-      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg",
-  },
-  {
-    nombre: "JavaScript",
-    icono:
-      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
-  },
-  {
-    nombre: "TypeScript",
-    icono:
-      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg",
-  },
-  {
+    categoria: "Lenguajes",
     nombre: "C#",
     icono:
       "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg",
   },
   {
-    nombre: "React",
+    categoria: "Lenguajes",
+    nombre: "JavaScript",
     icono:
-      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
   },
   {
+    categoria: "Lenguajes",
+    nombre: "TypeScript",
+    icono:
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg",
+  },
+  {
+    categoria: "Lenguajes",
+    nombre: "HTML5",
+    icono:
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg",
+  },
+  {
+    categoria: "Lenguajes",
+    nombre: "CSS3",
+    icono:
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg",
+  },
+  {
+    categoria: "Backend",
+    nombre: ".NET / ASP.NET Core",
+    icono:
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dotnetcore/dotnetcore-original.svg",
+  },
+  {
+    categoria: "Backend",
     nombre: "Node.js",
     icono:
       "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg",
   },
   {
+    categoria: "Backend",
+    nombre: "Express",
+    icono:
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg",
+  },
+  {
+    categoria: "Backend",
+    nombre: "EF Core",
+    icono:
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dot-net/dot-net-original.svg",
+  },
+  {
+    categoria: "Backend",
+    nombre: "Prisma",
+    icono:
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prisma/prisma-original.svg",
+  },
+  {
+    categoria: "Frontend",
+    nombre: "React",
+    icono:
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
+  },
+  {
+    categoria: "Bases de datos",
+    nombre: "SQL Server",
+    icono:
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg",
+  },
+  {
+    categoria: "Bases de datos",
     nombre: "PostgreSQL",
     icono:
       "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg",
   },
   {
+    categoria: "Bases de datos",
+    nombre: "MongoDB",
+    icono:
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg",
+  },
+  {
+    categoria: "Bases de datos",
+    nombre: "SQLite",
+    icono:
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg",
+  },
+  {
+    categoria: "Herramientas",
     nombre: "Docker",
     icono:
       "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg",
   },
   {
+    categoria: "Herramientas",
     nombre: "Git",
     icono:
       "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg",
+  },
+  {
+    categoria: "Herramientas",
+    nombre: "GitHub",
+    icono:
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg",
   },
 ];

@@ -1,15 +1,56 @@
+/* =========================================================
+   Tokens de tema — Dark (predeterminado) y Light
+   ========================================================= */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #090b10;
+  --surface: #11151d;
+  --card: #151b25;
+  --ink: #f5f7fa;
+  --muted: #929baa;
+  --accent: #65e6b7;
+  --accent-ink: #062a1f; /* texto sobre el acento */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --spot: rgba(101, 230, 183, 0.07);
+  --shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+  --nav-bg: rgba(9, 11, 16, 0.72);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --ink: #151923;
+  --muted: #687080;
+  --accent: #087f63;
+  --accent-ink: #ffffff;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.16);
+  --grid-line: rgba(0, 0, 0, 0.04);
+  --spot: rgba(8, 127, 99, 0.06);
+  --shadow: 0 30px 60px -34px rgba(21, 25, 35, 0.22);
+  --nav-bg: rgba(245, 246, 248, 0.78);
+}
+
 :root {
-  --bg: #0e0e0f;
-  --surface: #17171a;
-  --ink: #f2f2f0;
-  --muted: #9a9a9d;
-  --line: #2a2a2d;
-  --accent: #d6553b;
-  --accent-2: #5b8bd6;
-  --accent-3: #d6b35b;
-  --font-display: "Playfair Display", serif;
-  --font-mono: "JetBrains Mono", monospace;
-  --font-body: "Inter", sans-serif;
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --nav-h: 68px;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================================
+   Base
+   ========================================================= */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 24px);
 }
 
 html,
@@ -18,9 +59,59 @@ body {
   padding: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-body);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 * {
   box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Transición suave al cambiar de tema (solo mientras dura el cambio) */
+html.tema-transicion,
+html.tema-transicion *,
+html.tema-transicion *::before,
+html.tema-transicion *::after {
+  transition:
+    background-color 0.45s var(--ease),
+    border-color 0.45s var(--ease),
+    color 0.45s var(--ease),
+    fill 0.45s var(--ease) !important;
+}
+
+/* Cambio de tema con View Transitions: círculo que se expande desde el botón */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
